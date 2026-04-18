@@ -1,0 +1,157 @@
+// Version: 1.0.0
+type BookingStatus__96719981 = {#cancelled; #confirmed; #pending};
+type ContactMessage__274377449 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : Id__389469852;
+    message : Text;
+    name : Text;
+    subject : Text
+  };
+type Course__321233390 =
+  {
+    category : Text;
+    description : Text;
+    duration : Text;
+    fee : Nat;
+    id : Id__389469852;
+    isActive : Bool;
+    title : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Enrollment__24904575 =
+  {
+    courseId : Id__389469852;
+    enrolledAt : Timestamp__301639476;
+    id : Id__389469852;
+    isCompleted : Bool;
+    progress : Nat;
+    studentId : Principal
+  };
+type Id__389469852 = Nat;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Internship__956316248 =
+  {
+    certification : Bool;
+    description : Text;
+    domain : Text;
+    duration : Text;
+    id : Id__389469852;
+    isActive : Bool
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewsletterSubscription__539127700 =
+  {email : Text; subscribedAt : Timestamp__301639476};
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentStatus__1050999476 = {#completed; #failed; #pending};
+type Payment__276979653 =
+  {
+    amount : Nat;
+    courseId : Id__389469852;
+    createdAt : Timestamp__301639476;
+    id : Id__389469852;
+    status : PaymentStatus__1050999476;
+    stripeSessionId : Text;
+    studentId : Principal
+  };
+type ProjectCategory__218695544 = {#CSE; #ECE; #IT};
+type ProjectLevel__587771442 = {#major; #mini};
+type Project__797400181 =
+  {
+    category : ProjectCategory__218695544;
+    description : Text;
+    id : Id__389469852;
+    isRealTime : Bool;
+    level : ProjectLevel__587771442;
+    technologies : [Text];
+    title : Text
+  };
+type StudentProfile__553316508 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    name : Text;
+    principal : Principal
+  };
+type Timestamp__301639476 = Int;
+type WorkshopBooking__978387153 =
+  {
+    collegeName : Text;
+    coordinatorName : Text;
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : Id__389469852;
+    notes : Text;
+    phone : Text;
+    preferredDate : Text;
+    status : BookingStatus__96719981;
+    timeSlot : Text;
+    topic : Text
+  };
+actor {
+  stable adminPrincipal : Principal;
+  stable bookingCounter : {var next : Nat};
+  stable contactMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactMessage__274377449]];
+      var elementIndex : Nat__490723111
+    };
+  stable courseCount : {var total : Nat};
+  stable courseCounter : {var next : Nat};
+  stable courses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Course__321233390]];
+      var elementIndex : Nat__490723111
+    };
+  stable enrollCounter : {var next : Nat};
+  stable enrollments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Enrollment__24904575]];
+      var elementIndex : Nat__490723111
+    };
+  stable internships :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Internship__956316248]];
+      var elementIndex : Nat__490723111
+    };
+  stable messageCounter : {var next : Nat};
+  stable newsletters :
+    {
+      var root : Node__46230540<Text, NewsletterSubscription__539127700>;
+      var size : Nat__490723111
+    };
+  stable paymentCounter : {var next : Nat};
+  stable payments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Payment__276979653]];
+      var elementIndex : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<Principal, StudentProfile__553316508>;
+      var size : Nat__490723111
+    };
+  stable projects :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Project__797400181]];
+      var elementIndex : Nat__490723111
+    };
+  stable workshopBookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?WorkshopBooking__978387153]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ─── Font Tokens ─────────────────────────────────────────── */
+    --font-display: "Poppins";
+    --font-body: "Inter";
+    --font-mono: monospace;
+    --radius: 0.5rem;
+
+    /* ─── HITL Corporate Blue Light Theme (OKLCH) ────────────── */
+    --background: 0.99 0.003 260;
+    --foreground: 0.15 0.012 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.012 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.012 260;
+
+    /* Corporate blue — #2563EB equivalent in OKLCH */
+    --primary: 0.48 0.22 265;
+    --primary-foreground: 0.99 0.002 265;
+
+    --secondary: 0.95 0.008 260;
+    --secondary-foreground: 0.25 0.012 260;
+
+    --muted: 0.94 0.006 260;
+    --muted-foreground: 0.52 0.01 260;
+
+    --accent: 0.6 0.18 265;
+    --accent-foreground: 0.99 0.002 265;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.008 260;
+    --input: 0.92 0.008 260;
+    --ring: 0.48 0.22 265;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.55 0.18 265;
+    --chart-3: 0.45 0.2 200;
+    --chart-4: 0.75 0.15 85;
+    --chart-5: 0.65 0.18 150;
+
+    --sidebar: 0.97 0.004 260;
+    --sidebar-foreground: 0.15 0.012 260;
+    --sidebar-primary: 0.48 0.22 265;
+    --sidebar-primary-foreground: 0.99 0.002 265;
+    --sidebar-accent: 0.93 0.008 260;
+    --sidebar-accent-foreground: 0.25 0.012 260;
+    --sidebar-border: 0.9 0.008 260;
+    --sidebar-ring: 0.48 0.22 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", "General Sans", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Poppins", "Space Grotesk", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* ─── Transitions ───────────────────────────────────────────── */
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── Brand gradients ───────────────────────────────────────── */
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(0.48 0.22 265),
+      oklch(0.6 0.18 265)
+    );
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.42 0.24 265) 0%,
+      oklch(0.55 0.2 280) 100%
+    );
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.48 0.22 265),
+      oklch(0.6 0.18 280)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg-subtle {
+    background: linear-gradient(
+      180deg,
+      oklch(0.97 0.008 265 / 0.5) 0%,
+      oklch(0.99 0.003 260) 100%
+    );
+  }
+
+  /* ─── Hover lift ────────────────────────────────────────────── */
+  .hover-lift {
+    @apply transition-smooth hover:-translate-y-1 hover:shadow-md;
+  }
+
+  /* ─── Focus ring ────────────────────────────────────────────── */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  /* ─── Section dividers ──────────────────────────────────────── */
+  .section-alt {
+    background: oklch(0.97 0.006 265 / 0.4);
+  }
+}

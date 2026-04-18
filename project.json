@@ -1,0 +1,23 @@
+{
+  "overview": "Official website for HITL PVT LTD — an education technology company founded by Abdul Khaiser in 2023 offering B.Tech projects, programming courses, internships, placement assistance, and college workshop programs.",
+  "features": [
+    "Home page with hero, animated counters, and testimonials slider",
+    "5 online courses with Stripe payment integration",
+    "Student dashboard with enrollment tracking and course materials",
+    "Admin panel for managing courses, students, and payments",
+    "WhatsApp floating chatbot on all pages",
+    "About Us, Projects, Internships, Placement, Workshop, Contact pages",
+    "Newsletter subscription and brochure download",
+    "Fully responsive light-theme corporate design"
+  ],
+  "category": "education",
+  "tags": [
+    "education",
+    "courses",
+    "b2c",
+    "payments",
+    "student-portal",
+    "corporate"
+  ],
+  "last_updated": "2026-04-18T08:45:21.470Z"
+}

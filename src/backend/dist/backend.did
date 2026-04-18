@@ -1,0 +1,191 @@
+type WorkshopBookingInput = 
+ record {
+   collegeName: text;
+   coordinatorName: text;
+   email: text;
+   notes: text;
+   phone: text;
+   preferredDate: text;
+   timeSlot: text;
+   topic: text;
+ };
+type WorkshopBooking = 
+ record {
+   collegeName: text;
+   coordinatorName: text;
+   createdAt: Timestamp;
+   email: text;
+   id: Id;
+   notes: text;
+   phone: text;
+   preferredDate: text;
+   status: BookingStatus;
+   timeSlot: text;
+   topic: text;
+ };
+type Timestamp = int;
+type StudentProfile = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   name: text;
+   "principal": principal;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Enrollment;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: ContactMessage;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: Course;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: WorkshopBooking;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: StudentProfile;
+ };
+type ProjectLevel = 
+ variant {
+   major;
+   mini;
+ };
+type ProjectCategory = 
+ variant {
+   CSE;
+   ECE;
+   IT;
+ };
+type Project = 
+ record {
+   category: ProjectCategory;
+   description: text;
+   id: Id;
+   isRealTime: bool;
+   level: ProjectLevel;
+   technologies: vec text;
+   title: text;
+ };
+type PaymentStatus = 
+ variant {
+   completed;
+   failed;
+   pending;
+ };
+type Payment = 
+ record {
+   amount: nat;
+   courseId: Id;
+   createdAt: Timestamp;
+   id: Id;
+   status: PaymentStatus;
+   stripeSessionId: text;
+   studentId: principal;
+ };
+type Internship = 
+ record {
+   certification: bool;
+   description: text;
+   domain: text;
+   duration: text;
+   id: Id;
+   isActive: bool;
+ };
+type Id = nat;
+type Enrollment = 
+ record {
+   courseId: Id;
+   enrolledAt: Timestamp;
+   id: Id;
+   isCompleted: bool;
+   progress: nat;
+   studentId: principal;
+ };
+type CourseInput = 
+ record {
+   category: text;
+   description: text;
+   duration: text;
+   fee: nat;
+   isActive: bool;
+   title: text;
+ };
+type Course = 
+ record {
+   category: text;
+   description: text;
+   duration: text;
+   fee: nat;
+   id: Id;
+   isActive: bool;
+   title: text;
+ };
+type ContactMessageInput = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+   subject: text;
+ };
+type ContactMessage = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: Id;
+   message: text;
+   name: text;
+   subject: text;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   confirmed;
+   pending;
+ };
+type Backend = 
+ service {
+   confirmPayment: (sessionId: text, courseId: nat) -> (Result_5);
+   createCourse: (input: CourseInput) -> (Result_2);
+   createPaymentSession: (courseId: nat, email: text) -> (Result_3);
+   createWorkshopBooking: (input: WorkshopBookingInput) -> (Result_1);
+   getAdminStats: () -> (AdminStats) query;
+   getCourse: (id: nat) -> (opt Course) query;
+   getCourses: () -> (vec Course) query;
+   getEnrollments: () -> (vec Enrollment) query;
+   getInternships: () -> (vec Internship) query;
+   getPayments: () -> (vec Payment) query;
+   getProjects: () -> (vec Project) query;
+   getStudentEnrollments: (studentId: principal) -> (vec Enrollment) query;
+   getStudentProfile: () -> (opt StudentProfile) query;
+   getWorkshopBookings: () -> (vec WorkshopBooking) query;
+   submitContactMessage: (input: ContactMessageInput) -> (Result_4);
+   subscribeNewsletter: (email: text) -> (Result_3);
+   updateCourse: (id: nat, input: CourseInput) -> (Result_2);
+   updateWorkshopBookingStatus: (id: nat, status: BookingStatus) ->
+    (Result_1);
+   upsertStudentProfile: (name: text, email: text) -> (Result);
+ };
+type AdminStats = 
+ record {
+   totalCourses: nat;
+   totalEnrollments: nat;
+   totalRevenue: nat;
+   totalStudents: nat;
+ };
+service : () -> Backend
